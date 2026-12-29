@@ -280,16 +280,18 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
         import { getFirestore, collection, query, where, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-        // Dynamic Home Button Redirect based on URL parameters
+        // Dynamic Home Button Redirect based on destinationscreen.js source parameters or document referrer
         document.addEventListener("DOMContentLoaded", function() {
             const homeButton = document.querySelector('#home-button-id'); 
             
             if (!homeButton) return;
 
             const urlParams = new URLSearchParams(window.location.search);
-            const referralSource = urlParams.get('ref');
+            const refSource = urlParams.get('ref') || urlParams.get('source') || urlParams.get('from');
+            const referrerUrl = document.referrer;
 
-            if (referralSource === 'somatic_quiz') {
+            // Routes back to somaticbharat.org if coming from destinationscreen.js context or somaticbharat domain
+            if (refSource === 'destinationscreen' || (referrerUrl && referrerUrl.includes('somaticbharat.org'))) {
                 homeButton.href = 'https://www.somaticbharat.org'; 
             } else {
                 homeButton.href = 'https://shatkonalife.com';
