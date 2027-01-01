@@ -3,22 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shatkona: An ecosystem for self-management of fascia, fibro fog, and burnout. Expert-led somatic healing for chronic pain.">
-    <title>ShatkonaLife | Somatic Intelligence</title>
-    <link rel="stylesheet" href="style.css?v=1.1">
+    <meta name="description" content="Shatkona Life: A non-clinical somatic self-care and nervous system regulation ecosystem for fascia release, vagal toning, fibro fog, and burnout.">
+    <title>Shatkona Life | Somatic Intelligence</title>
+    <link rel="stylesheet" href="style.css?v=1.3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         .site-nav { position: sticky; top: 0; background: #ffffff; border-bottom: 1px solid #eaeaea; z-index: 1000; }
         .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; }
         .logo img { max-height: 40px; width: auto; display: block; }
-        
-        .nav-links { display: flex; gap: 20px; align-items: center; }
+
+        .nav-links { display: flex; gap: 18px; align-items: center; }
         .nav-links a { text-decoration: none; color: #333; font-size: 14px; font-weight: 500; transition: color 0.2s; }
         .nav-links a:hover { color: #2980B9; }
+
+        /* Header CTA Buttons */
+        .nav-btn-outline {
+            border: 1.5px solid #1A5276;
+            color: #1A5276 !important;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+        .nav-btn-outline:hover { background: #EBF5FB; }
+
+        .nav-btn-primary {
+            background: #1A5276;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+        .nav-btn-primary:hover { background: #154360; }
 
         /* Hamburger Toggle Styles */
         .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 5px; }
         .menu-toggle span { display: block; width: 25px; height: 3px; background: #333; margin: 5px 0; transition: 0.3s; }
+
+        .hero-secondary-link { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: #1A5276; text-decoration: none; }
+        .hero-secondary-link:hover { text-decoration: underline; }
 
         @media(max-width: 768px) {
             .menu-toggle { display: block; }
@@ -34,10 +56,11 @@
                 box-shadow: 0 10px 15px rgba(0,0,0,0.05);
                 border-bottom: 1px solid #eaeaea;
                 text-align: center;
-                gap: 15px;
+                gap: 12px;
             }
             .site-nav.active .nav-links { display: flex; }
-            .nav-links a { font-size: 15px; padding: 8px 0; width: 100%; border-bottom: 1px solid #f8f9fa; }
+            .nav-links a { font-size: 15px; padding: 10px 0; width: 100%; border-bottom: 1px solid #f8f9fa; }
+            .nav-btn-outline, .nav-btn-primary { border-bottom: none !important; padding: 11px 16px !important; }
         }
     </style>
 </head>
@@ -47,9 +70,9 @@
     <nav class="site-nav">
         <div class="nav-container">
             <div class="logo">
-                <a href="/"><img src="assets/images/logo.png" alt="ShatkonaLife Logo"></a>
+                <a href="/"><img src="assets/images/logo.png" alt="Shatkona Life Logo"></a>
             </div>
-            
+
             <!-- Mobile Menu Toggle Button -->
             <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.site-nav').classList.toggle('active')">
                 <span></span>
@@ -59,12 +82,11 @@
 
             <div class="nav-links">
                 <a href="/">Home</a>
-                <a href="https://app.shatkonalife.com" target="_blank">Take the Quiz</a>
-                <a href="/teleconsult/">Teleconsultation</a>
-                <a href="/app">App Waitlist</a>
-                <a href="/shatkonalife-center.html">Clinical Center</a>
-                <a href="specialists.html">Specialists</a>
+                <a href="https://www.somaticbharat.org" target="_blank" rel="noopener noreferrer">Somatic Bharat</a>
                 <a href="#contact">Contact</a>
+                <a href="https://app.shatkonalife.com/partner" class="nav-btn-outline">Partner Portal</a>
+                <a href="https://app.shatkonalife.com/login" class="nav-btn-outline">Log in</a>
+                <a href="https://app.shatkonalife.com/get-started" class="nav-btn-primary">Let's begin</a>
             </div>
         </div>
     </nav>
@@ -72,40 +94,50 @@
     <!-- Hero Section -->
     <header class="hero">
         <h1>Your self-recovery companion for life.</h1>
-        <p>An ecosystem for self-management of nervous system regulation, vagal toning, fascia, fibro fog and burnout. Bridging high-tech digital wellness with expert clinical care.</p>
-        <a href="https://app.shatkonalife.com" class="btn btn-primary" target="_blank">Start with a test</a>
+        <p>A self-paced digital ecosystem for nervous system regulation, vagal toning, fascia release, fibro fog, and burnout.</p>
+        <div>
+            <a href="https://app.shatkonalife.com/get-started" class="btn btn-primary">Let's begin</a>
+        </div>
+        <a href="https://app.shatkonalife.com/login" class="hero-secondary-link">Already a member? Log in &rarr;</a>
     </header>
 
-    <!-- Feature Path Section (Clean 3-Way Architecture) -->
+    <!-- Feature Path Section (SaaS Ecosystem) -->
     <section class="dual-path" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
-        <!-- 1. App Waitlist Card -->
+        <!-- 1. Self-Check Audit -->
         <div class="card">
-            <h3>Shatkona App Waitlist</h3>
-            <p>Get early access to our upcoming digital app ecosystem for nervous system regulation and somatic self-care tools.</p>
-            <a href="/app" class="btn btn-secondary">Join App Waitlist</a>
+            <h3>36-Question Somatic Audit</h3>
+            <p>Map your baseline patterns and tier placement inside the app before starting your guided track.</p>
+            <a href="https://app.shatkonalife.com/get-started" class="btn btn-primary">Let's begin</a>
         </div>
 
-        <!-- 2. Teleconsultation Card -->
+        <!-- 2. Shatkona Life Web App -->
         <div class="card">
-            <h3>Teleconsultation</h3>
-            <p>Connect remotely with our specialists for expert guidance on nervous system dysregulation and chronic pain management.</p>
-            <a href="/teleconsult.html" class="btn btn-primary">Book Teleconsultation</a>
+            <h3>Shatkona Life Web App</h3>
+            <p>Access your personalized 180-day video streak curriculum, daily trackers, and subscription plan right in your browser.</p>
+            <a href="https://app.shatkonalife.com/login" class="btn btn-secondary">Log in</a>
         </div>
 
-        <!-- 3. Clinical Center Booking Card -->
+        <!-- 3. Partner Portal -->
         <div class="card">
-            <h3>Clinical Center</h3>
-            <p>Book an in-person clinical evaluation, manual therapy, or structural vector assessment at an authorized Fasciamax Shatvayu Partner Network clinic.</p>
-            <a href="/shatkonalife-center.html" class="btn btn-primary">Book Physical Visit</a>
+            <h3>Partner Portal</h3>
+            <p>Manage somatic partner onboarding, referrals, and institutional wellness access inside the web app.</p>
+            <a href="https://app.shatkonalife.com/partner" class="btn btn-secondary">Open Partner Portal</a>
+        </div>
+
+        <!-- 4. Daily Self-Care Toolkit -->
+        <div class="card">
+            <h3>Guided Somatic Routines</h3>
+            <p>Build sustainable habits with breathwork, Yoga Nidra, lymphatic priming, and self-guided fascia release cues.</p>
+            <a href="https://app.shatkonalife.com/get-started" class="btn btn-primary">Explore Protocol</a>
         </div>
     </section>
 
-    <!-- Experts Section (Button Linking to specialists.html) -->
+    <!-- Educator & Credibility Section -->
     <section class="experts-section" style="padding: 40px 20px; text-align: center; background-color: #f8f9fa;">
-        <div style="max-width: 600px; margin: 0 auto; background: #EBF5FB; padding: 35px; border-radius: 12px; border-left: 4px solid #2980B9; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-            <h2 style="margin-top: 0; color: #1A5276; font-size: 24px;">Meet Our Clinical Specialists</h2>
-            <p style="color: #555; font-size: 14px; line-height: 1.5; margin-bottom: 25px;">Explore our full expert panel of somatic, neuro-rehab, and musculoskeletal specialists guiding clinical care across the Shatkona network.</p>
-            <a href="specialists.html" class="btn btn-primary" style="display: inline-block; background: #1A5276; color: white; padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 15px;">View All Specialists</a>
+        <div style="max-width: 640px; margin: 0 auto; background: #EBF5FB; padding: 35px; border-radius: 12px; border-left: 4px solid #2980B9; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            <h2 style="margin-top: 0; color: #1A5276; font-size: 24px;">Grounded in 15+ Years of Somatic &amp; Rehab Practice</h2>
+            <p style="color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 22px;">Created by Dr. MP Das (PT, BPT, LLB, RYT-500). Shatkona Life is a non-clinical self-care and somatic literacy platform—not a substitute for emergency or diagnostic medical care.</p>
+            <a href="https://app.shatkonalife.com/get-started" class="btn btn-primary" style="display: inline-block; background: #1A5276; color: white; padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 15px;">Let's begin</a>
         </div>
     </section>
 
@@ -115,8 +147,8 @@
             <img src="assets/images/logo.png" alt="Shatkona Logo" class="mission-logo">
             <div class="mission-card">
                 <h2>Our Impact: Somatic Bharat Movement</h2>
-                <p>Building a Neuro-Resilient India.</p>
-                <a href="https://www.somaticbharat.org" class="btn-primary" target="_blank">Support our Mission</a>
+                <p>Building a Neuro-Resilient India through public somatic literacy, workshops, seminars, and community education.</p>
+                <a href="https://www.somaticbharat.org" class="btn-primary" target="_blank" rel="noopener noreferrer">Visit Somatic Bharat</a>
             </div>
         </div>
     </section>
@@ -124,27 +156,30 @@
     <!-- Contact Section -->
     <section id="contact" style="padding: 40px 20px; text-align: center; background-color: #fdfbf7;">
         <h2>Contact Us</h2>
-        <p>Have questions or need assistance? Reach out to our team directly:</p>
+        <p>Have questions about your account or subscription? Reach out to our support team:</p>
         <p><strong>Email:</strong> <a href="mailto:support@shatkonalife.com">support@shatkonalife.com</a></p>
-        <p><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/919395503196" target="_blank">+91 93955 03196</a></p>
-        <p style="margin-top: 15px;"><a href="/app" style="color: #2980B9; text-decoration: none; font-weight: 600;">Check out the App Waitlist &rarr;</a></p>
+        <p><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/919395503196" target="_blank" rel="noopener noreferrer">+91 93955 03196</a></p>
+        <p style="margin-top: 15px;">
+            <a href="https://app.shatkonalife.com/partner" style="color: #1A5276; text-decoration: none; font-weight: 600; margin-right: 16px;">Partner Portal &rarr;</a>
+            <a href="https://app.shatkonalife.com/login" style="color: #2980B9; text-decoration: none; font-weight: 600;">Log in to Shatkona Life &rarr;</a>
+        </p>
     </section>
 
     <!-- Unified Footer -->
     <footer>
         <div class="footer-links">
             <!-- Razorpay Compliance Links -->
-            <a href="/privacy.html">Privacy Policy</a> | 
-            <a href="/terms.html">Terms of Service</a> | 
-            <a href="/refund.html">Refund Policy</a> | 
-            <a href="/app">App Waitlist</a>
+            <a href="/privacy.html">Privacy Policy</a> |
+            <a href="/terms.html">Terms of Service</a> |
+            <a href="/refund.html">Refund Policy</a> |
+            <a href="https://app.shatkonalife.com/partner">Partner Portal</a> |
+            <a href="https://app.shatkonalife.com/login">Log in</a>
         </div>
 
         <div class="legal-entities">
-            <span class="legal-item">Digital Health: ShatkonaLife App (Fasciamax Shatvayu Pvt Ltd)</span>
-            <span class="legal-item">Clinical Care: Fasciamax Shatvayu Partner Network Clinics</span>
+            <span class="legal-item">Digital Wellness SaaS: Shatkona Life (Fasciamax Shatvayu Pvt Ltd)</span>
             <span class="legal-item">Social Impact: Somatic Bharat Movement</span>
-        </div>   
+        </div>
 
         <div class="legal-address" style="margin-top: 15px; font-size: 0.8rem; color: #7f8c8d;">
             <p>H No 43, Ashoka Greens, Rudrapur Bylane, Chandra Choudhury Path, GMC, Beltola, Guwahati, Assam - 781028</p>
